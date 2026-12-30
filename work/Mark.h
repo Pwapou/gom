@@ -1,0 +1,70 @@
+#import <CoreGraphics/CoreGraphics.h>
+// Shared artwork in the coordinate space of the selected bear study.
+static void bear(CGContextRef c,BOOL awake,BOOL compact){
+    CGContextSaveGState(c);
+    CGContextScaleCTM(c,.26,.26);CGContextTranslateCTM(c,-575,-90);
+    CGContextSetLineCap(c,kCGLineCapRound);CGContextSetLineJoin(c,kCGLineJoinRound);
+    CGContextSetRGBStrokeColor(c,.267,.137,.078,1);
+    CGContextSetLineWidth(c,compact?21:11);
+    CGContextSetRGBFillColor(c,1,.949,.857,1);
+    CGContextMoveToPoint(c,619,269);
+    CGContextAddCurveToPoint(c,570,206,663,157,695,216);
+    CGContextAddCurveToPoint(c,738,199,792,206,823,220);
+    CGContextAddCurveToPoint(c,861,153,953,211,909,268);
+    CGContextAddCurveToPoint(c,942,308,973,391,900,423);
+    CGContextAddCurveToPoint(c,831,454,694,448,632,424);
+    CGContextAddCurveToPoint(c,552,394,577,311,619,269);
+    CGContextClosePath(c);CGContextDrawPath(c,kCGPathFillStroke);
+    CGContextSetRGBFillColor(c,.267,.137,.078,1);
+    for(int j=0;j<2;j++){
+        CGContextSaveGState(c);
+        if(j){CGContextTranslateCTM(c,1536,0);CGContextScaleCTM(c,-1,1);}
+        double r=compact?22:11.5;
+        if(awake)CGContextFillEllipseInRect(c,CGRectMake(700-r,337-r,2*r,2*r));
+        else{
+            CGContextSetLineWidth(c,compact?19:10);
+            CGContextMoveToPoint(c,compact?668:680,327);
+            CGContextAddCurveToPoint(c,689,345,710,345,compact?730:719,327);
+            CGContextStrokePath(c);
+        }
+        if(!compact){
+            CGContextSetRGBFillColor(c,1,.949,.857,1);
+            CGContextMoveToPoint(c,651,458);
+            CGContextAddCurveToPoint(c,585,462,593,387,651,384);
+            CGContextAddCurveToPoint(c,702,379,737,449,685,456);
+            CGContextAddQuadCurveToPoint(c,667,459,651,458);
+            CGContextDrawPath(c,kCGPathFillStroke);
+            CGContextSetLineWidth(c,8);
+            for(int x=649;x<680;x+=22){
+                CGContextMoveToPoint(c,x,440);CGContextAddLineToPoint(c,x+1,454);CGContextStrokePath(c);
+            }
+        }
+        CGContextRestoreGState(c);
+    }
+    CGContextFillEllipseInRect(c,compact?CGRectMake(749,352,38,27):CGRectMake(756,339,24,17));
+    if(!compact){
+        CGContextSetLineWidth(c,10);
+        CGContextMoveToPoint(c,744,362);CGContextAddQuadCurveToPoint(c,757,374,768,351);
+        CGContextAddQuadCurveToPoint(c,780,374,793,362);CGContextStrokePath(c);
+    }
+    CGContextSetRGBFillColor(c,1,.76,.26,1);
+    CGContextMoveToPoint(c,706,190);
+    CGContextAddCurveToPoint(c,700,157,732,136,760,140);
+    CGContextAddCurveToPoint(c,818,135,853,226,770,236);
+    CGContextAddCurveToPoint(c,733,240,711,224,706,190);
+    CGContextDrawPath(c,kCGPathFillStroke);
+    CGContextSetRGBFillColor(c,.51,.59,.37,1);
+    CGContextMoveToPoint(c,761,135);
+    CGContextAddQuadCurveToPoint(c,779,89,831,106);
+    CGContextAddQuadCurveToPoint(c,818,153,761,135);
+    CGContextDrawPath(c,kCGPathFillStroke);
+    if(!compact){
+        CGContextMoveToPoint(c,761,134);CGContextAddLineToPoint(c,761,149);CGContextStrokePath(c);
+        CGContextSetRGBFillColor(c,.48,.25,.10,1);
+        CGContextFillEllipseInRect(c,CGRectMake(787,177,7,7));
+        CGContextFillEllipseInRect(c,CGRectMake(800,186,7,7));
+        CGContextFillEllipseInRect(c,CGRectMake(777,190,7,7));
+        CGContextFillEllipseInRect(c,CGRectMake(789,200,7,7));
+    }
+    CGContextRestoreGState(c);
+}

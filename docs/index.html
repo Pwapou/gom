@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>gom — Keep your Mac awake just long enough</title>
+  <meta name="description" content="A tiny, sandboxed, zero-dependency macOS menu bar utility to keep your Mac awake using open apps, Terminal jobs, downloads, or timers. CC0 1.0.">
+  <link rel="canonical" href="https://pwapou.github.io/gom/">
+  <link rel="alternate" hreflang="en" href="https://pwapou.github.io/gom/">
+  <link rel="alternate" hreflang="fr" href="https://pwapou.github.io/gom/fr/">
+  <link rel="alternate" hreflang="ko" href="https://pwapou.github.io/gom/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://pwapou.github.io/gom/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="gom — Keep your Mac awake just long enough">
+  <meta property="og:description" content="A tiny, sandboxed, zero-dependency macOS menu bar utility in pure Objective-C. Open apps, Terminal jobs, active downloads &amp; timers. CC0 1.0.">
+  <meta property="og:url" content="https://pwapou.github.io/gom/">
+  <meta property="og:image" content="https://pwapou.github.io/gom/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="gom — Keep your Mac awake just long enough">
+  <meta name="twitter:description" content="Tiny, sandboxed macOS menu bar utility in pure Objective-C. Open apps, Terminal jobs, downloads &amp; timers. CC0 1.0.">
+  <meta name="twitter:image" content="https://pwapou.github.io/gom/og.png">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./">gom</a>
+    <nav class="nav-links" aria-label="Navigation">
+      <div class="langs" aria-label="Language">
+        <span aria-current="page">EN</span>
+        <a href="fr/" hreflang="fr">FR</a>
+        <a href="ko/" hreflang="ko">한국어</a>
+      </div>
+      <a href="https://github.com/Pwapou/gom">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <div>
+        <h1>Keep your Mac awake just long enough.</h1>
+        <p>Pick a timer, an app, or a Terminal task. Right from the menu bar, <strong>gom</strong> shows <em>why</em> your Mac is staying awake and lets you stop it in one click.</p>
+        <a class="cta" href="https://github.com/Pwapou/gom/releases/latest/download/gom.dmg">Download gom ↓</a>
+        <ul class="pills">
+          <li>macOS 13+</li>
+          <li>Universal (Apple Silicon &amp; Intel)</li>
+          <li>App Sandbox</li>
+          <li>CC0 1.0</li>
+        </ul>
+        <small><a href="https://github.com/Pwapou/gom#install-with-homebrew">Install with Homebrew</a> · <a href="https://github.com/Pwapou/gom#build-from-source">Build from source</a></small>
+        <small>Accessible even when hidden behind a MacBook camera notch. Ad-hoc signed without Apple notarization.</small>
+      </div>
+      <figure>
+        <img class="logo" src="icon.png" width="220" height="220" fetchpriority="high" alt="Bear with a tangerine">
+        <img class="ui" src="panel.png" width="316" height="202" fetchpriority="high" alt="gom popover showing Finder as the active rule">
+      </figure>
+    </section>
+
+    <section>
+      <figure>
+        <img class="ui" src="settings.png" width="432" height="626" loading="lazy" alt="Automation settings for open applications and running processes">
+      </figure>
+      <div>
+        <h2>Your rules, strictly on your Mac.</h2>
+        <p>Add your video editor so an export finishes uninterrupted. Signal a script with <code>gom-run</code> without breaking the sandbox, or watch a read-only downloads folder.</p>
+        <p>Zero network access. No account. No external dependencies — pure Objective-C and IOKit. Your display can still sleep while the task finishes.</p>
+        <a href="https://github.com/Pwapou/gom#automation-rules">Configure automation →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>gom · CC0 1.0 Public Domain</span>
+    <div class="footer-links">
+      <a href="https://github.com/Pwapou/gom/blob/main/ARCHITECTURE.md">Architecture</a>
+      <a href="https://github.com/Pwapou/gom/blob/main/SECURITY.md">Security</a>
+      <a href="https://github.com/Pwapou/gom/releases/latest/download/SHA256SUMS">SHA-256</a>
+    </div>
+  </footer>
+</body>
+</html>

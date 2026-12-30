@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest an improvement that fits gom’s lightweight, sandboxed design
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        gom aims to stay small, dependency-free, strictly sandboxed (no network access),
+        and transparent about why the Mac stays awake.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      placeholder: Describe your workflow and why current timers or rules do not cover it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      placeholder: Describe the simplest UX or rule behavior that would solve this.
+    validations:
+      required: true

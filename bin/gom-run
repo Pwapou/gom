@@ -1,0 +1,101 @@
+#!/bin/sh
+# Report only the executable name and a short-lived heartbeat to gom.
+set -eu
+[ "$#" -gt 0 ] || { echo "Usage: gom-run COMMAND [ARGS...] | gom-run --watch NAME | gom-run --init" >&2; exit 2; }
+
+dir="$HOME/gom-jobs"
+(umask 077; /bin/mkdir -p "$dir")
+me=$(/usr/bin/id -u)
+[ -d "$dir" ] && [ ! -L "$dir" ] && [ "$(/usr/bin/stat -f '%u:%Lp' "$dir")" = "$me:700" ] || {
+    echo "Expected private directory ~/gom-jobs (700)" >&2
+    exit 1
+}
+
+# Safely remove abandoned marker directories left by crashes or SIGKILL.
+prune_stale() {
+    now=$(/bin/date +%s)
+    for entry in "$dir"/job.* "$dir"/monitor.*; do
+        [ -d "$entry" ] && [ ! -L "$entry" ] || continue
+        d_info=$(/usr/bin/stat -f '%u:%m' "$entry" 2>/dev/null) || continue
+        d_uid=${d_info%%:*}
+        d_time=${d_info#*:}
+        [ "$d_uid" = "$me" ] || continue
+
+        has_live=no
+        removed_stale=no
+        for item in "$entry"/*.gom; do
+            [ -e "$item" ] || [ -L "$item" ] || continue
+            if [ -L "$item" ]; then
+                has_live=yes
+                continue
+            fi
+            m_info=$(/usr/bin/stat -f '%u:%m' "$item" 2>/dev/null) || { has_live=yes; continue; }
+            m_uid=${m_info%%:*}
+            m_time=${m_info#*:}
+            if [ "$m_uid" = "$me" ] && [ $((now - m_time)) -ge 60 ]; then
+                /bin/rm -f "$item" 2>/dev/null || true
+                removed_stale=yes
+            else
+                has_live=yes
+            fi
+        done
+
+        if [ "$has_live" = no ]; then
+            if [ "$removed_stale" = yes ] || [ $((now - d_time)) -ge 60 ]; then
+                /bin/rmdir "$entry" 2>/dev/null || true
+            fi
+        fi
+    done
+}
+
+prune_stale
+
+if [ "$1" = --init ]; then
+    echo "$dir"
+    exit 0
+fi
+
+watch=no
+if [ "$1" = --watch ]; then
+    watch=yes
+    shift
+    [ "$#" -eq 1 ] || exit 2
+fi
+
+name=${1##*/}
+case "$name" in
+    ''|*[!a-zA-Z0-9._+-]*|-*)
+        echo "Invalid executable name" >&2
+        exit 2
+        ;;
+esac
+[ "${#name}" -le 63 ] || exit 2
+
+if [ "$watch" = yes ]; then
+    pattern=$(printf '%s' "$name" | /usr/bin/sed 's/[.+]/\\&/g')
+    marker=$(/usr/bin/mktemp -d "$dir/monitor.XXXXXXXX")
+    trap '/bin/rm -f "$marker/$name.gom"; /bin/rmdir "$marker" 2>/dev/null || true' EXIT
+    trap 'exit 0' INT TERM HUP
+    while :; do
+        if /usr/bin/pgrep -u "$me" -x "$pattern" >/dev/null; then
+            /usr/bin/touch "$marker/$name.gom"
+        else
+            /bin/rm -f "$marker/$name.gom"
+        fi
+        /bin/sleep 5
+    done
+fi
+
+parent=$$
+marker=$(/usr/bin/mktemp -d "$dir/job.XXXXXXXX")
+/usr/bin/touch "$marker/$name.gom"
+(
+    while kill -0 "$parent" 2>/dev/null; do
+        /bin/sleep 5
+        kill -0 "$parent" 2>/dev/null || break
+        /usr/bin/touch "$marker/$name.gom"
+    done
+    /bin/rm -f "$marker/$name.gom"
+    /bin/rmdir "$marker" 2>/dev/null || true
+) </dev/null >/dev/null 2>&1 &
+exec "$@"
